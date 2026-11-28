@@ -116,7 +116,7 @@ CI runs the same checks on every pull request.
 | `demo/` | synthetic chats and messages to check, see [`demo/README.md`](demo/README.md) |
 | `docs/IDEA.md` | [idea, MVP and demo script](docs/IDEA.md) |
 | `docs/CONTRACT.md` | [API between frontend and backend](docs/CONTRACT.md), the source of truth |
-| `docs/PROCESS.md` | [how the team works](docs/PROCESS.md): zones, git, Claude Code commands |
+| `docs/PROCESS.md` | [how the team works](docs/PROCESS.md): zones, git, issues |
 | `docs/media/` | demo video and screenshots |
 | `docs/pitch.pdf` | pitch deck (in Russian) |
 | `scripts/` | one-time GitHub repository setup |

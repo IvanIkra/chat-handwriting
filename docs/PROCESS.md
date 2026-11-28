@@ -1,6 +1,6 @@
 # How we work
 
-Two people write code in parallel, each with Claude Code on their own machine. The goal of the process is to not get in each other's way and to always have a working `main`. The rules for Claude are in [`CLAUDE.md`](../CLAUDE.md).
+Two people write code in parallel, each on their own machine. The goal of the process is to not get in each other's way and to always have a working `main`.
 
 ## Zones
 
@@ -12,7 +12,7 @@ Two people write code in parallel, each with Claude Code on their own machine. T
 
 - Do not edit the other zone's files. If a change is needed there, open an issue with that zone's label.
 - Shared files change in a separate small PR that the other person must see and approve.
-- The API between zones is described in [`docs/CONTRACT.md`](CONTRACT.md). The contract changes first (`/contract`), then the code on both sides.
+- The API between zones is described in [`docs/CONTRACT.md`](CONTRACT.md). The contract changes first, then the code on both sides.
 
 ## Getting started
 
@@ -21,26 +21,18 @@ git clone https://github.com/IvanIkra/chat-handwriting.git && cd chat-handwritin
 ```
 
 ```bash
-cp CLAUDE.local.md.example CLAUDE.local.md
-```
-
-```bash
 cp .env.example .env
 ```
 
-In `CLAUDE.local.md`, write your name and zone; it is not committed. Share real keys for `.env` in person, never through git. Then install dependencies as in the [README](../README.md#quick-start).
+Share real keys for `.env` in person, never through git. Then install dependencies as in the [README](../README.md#quick-start).
 
 ## Daily loop
 
-```
-/status            — what's new, do I need to sync
-/task 12           — take issue #12: assign, branch, plan
-... write code with Claude ...
-/sync              — rebase on main (every ~30–60 min)
-/ship              — checks, push, PR with Closes #12
-```
+1. Take an issue: assign yourself and create a branch `<issue-number>-<short-name>` from `main`.
+2. Write the code; rebase on `main` every 30–60 minutes.
+3. Run the checks, push and open a PR with `Closes #N`.
 
-A change to the API between zones goes only through `/contract "<what is needed>"` and is merged after the other person approves.
+A change to the API between zones goes only through a change to `docs/CONTRACT.md` and is merged after the other person approves.
 
 ## Git
 
@@ -54,18 +46,18 @@ A change to the API between zones goes only through `/contract "<what is needed>
 
 ## Issues
 
-The board is GitHub Issues with labels `zone:A`, `zone:B`, `shared`. Assign yourself when you take a task (`/task`). It closes automatically via `Closes #N` in the PR.
+The board is GitHub Issues with labels `zone:A`, `zone:B`, `shared`. Assign yourself when you take a task. It closes automatically via `Closes #N` in the PR.
 
 ## Two tasks at once on one machine
 
-To run a second Claude Code on another task on the same machine, use a worktree instead of the same folder:
+To work on a second task on the same machine, use a worktree instead of the same folder:
 
 ```bash
 git worktree add ../chat-handwriting-14 -b 14-something origin/main
 ```
 
 ```bash
-cd ../chat-handwriting-14 && cp ../chat-handwriting/CLAUDE.local.md ../chat-handwriting/.env . && claude
+cd ../chat-handwriting-14 && cp ../chat-handwriting/.env .
 ```
 
 ## Communication
@@ -78,10 +70,6 @@ cd ../chat-handwriting-14 && cp ../chat-handwriting/CLAUDE.local.md ../chat-hand
 
 | File | Purpose |
 |---|---|
-| `CLAUDE.md` | shared rules for both Claudes: zones, git process, contract |
-| `CLAUDE.local.md.example` | personal settings: who I am, my zone (the copy is not committed) |
-| `.claude/settings.json` | permissions: git/gh without extra prompts; deny pushes to `main`, force-push, reading `.env` |
-| `.claude/commands/` | `/task`, `/sync`, `/ship`, `/contract`, `/status` |
 | `.github/pull_request_template.md` | PR template |
 | `.github/workflows/ci.yml` | CI: backend and frontend tests, lint and build |
 | `scripts/setup-github.sh` | one-time repository setup: labels, invite the teammate, squash-only, `main` protection |
